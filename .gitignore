@@ -1,0 +1,31 @@
+# Build directories
+/build/
+/dist/
+/out/
+/ target/
+
+# Sui CLI & Move temporary files
+move.lock
+sui_config/
+
+# IDE and editor files
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Node.js (if using JS/TS SDK)
+node_modules/
+npm-debug.log*
+yarn-error.log
+yarn.lock
+package-lock.json
+
+# Python (if using Python SDK)
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
