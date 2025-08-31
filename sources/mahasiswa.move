@@ -1,55 +1,49 @@
-module mahasiswa::data_mahasiswa_lengkap {
+module kampus::belajar_vector {
     use std::string::String;
+    use std::vector;
     use sui::object::{Self, UID};
     use sui::tx_context::TxContext;
     
-    // Struct lengkap mahasiswa
-    struct Mahasiswa has key {
+    // Struct untuk menyimpan daftar mahasiswa
+    struct DaftarMahasiswa has key {
         id: UID,
-        nama: String,
-        nim: u32,
-        jurusan: String,
-        umur: u8,
-        total_sks: u64,
-        aktif: bool,
-        lulus: bool,
+        nama_mahasiswa: vector<String>,
+        nim_mahasiswa: vector<u32>,
     }
     
-    // Fungsi untuk membuat mahasiswa baru
-    public fun daftar_mahasiswa(
-        nama: String,
-        nim: u32,
-        jurusan: String,
-        umur: u8,
-        ctx: &mut TxContext
-    ): Mahasiswa {
-        Mahasiswa {
+    // Fungsi untuk membuat daftar kosong
+    public fun buat_daftar_kosong(ctx: &mut TxContext): DaftarMahasiswa {
+        DaftarMahasiswa {
             id: object::new(ctx),
-            nama,
-            nim,
-            jurusan,
-            umur,
-            total_sks: 0,
-            aktif: true,
-            lulus: false,
+            nama_mahasiswa: vector::empty<String>(),
+            nim_mahasiswa: vector::empty<u32>(),
         }
     }
     
-    // Fungsi untuk ambil mata kuliah (tambah SKS)
-    public fun ambil_mata_kuliah(mhs: &mut Mahasiswa, sks: u64) {
-        mhs.total_sks = mhs.total_sks + sks;
+    // Fungsi untuk tambah mahasiswa ke daftar
+    public fun tambah_mahasiswa(
+        daftar: &mut DaftarMahasiswa,
+        nama: String,
+        nim: u32
+    ) {
+        vector::push_back(&mut daftar.nama_mahasiswa, nama);
+        vector::push_back(&mut daftar.nim_mahasiswa, nim);
     }
     
-    // Fungsi untuk lulus
-    public fun set_lulus(mhs: &mut Mahasiswa) {
-        // Syarat lulus: minimal 144 SKS
-        if (mhs.total_sks >= 144) {
-            mhs.lulus = true;
-        }
+    // Fungsi untuk menghitung jumlah mahasiswa
+    public fun jumlah_mahasiswa(daftar: &DaftarMahasiswa): u64 {
+        vector::length(&daftar.nama_mahasiswa)
     }
     
-    // Fungsi untuk get info mahasiswa
-    public fun get_info(mhs: &Mahasiswa): (String, u32, u64, bool) {
-        (mhs.nama, mhs.nim, mhs.total_sks, mhs.lulus)
+    // Fungsi untuk mendapatkan mahasiswa berdasarkan index
+    public fun get_mahasiswa_ke(daftar: &DaftarMahasiswa, index: u64): (String, u32) {
+        let nama = *vector::borrow(&daftar.nama_mahasiswa, index);
+        let nim = *vector::borrow(&daftar.nim_mahasiswa, index);
+        (nama, nim)
+    }
+    
+    // Fungsi untuk cek apakah daftar kosong
+    public fun apakah_kosong(daftar: &DaftarMahasiswa): bool {
+        vector::is_empty(&daftar.nama_mahasiswa)
     }
 }
