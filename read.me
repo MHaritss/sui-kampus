@@ -1,0 +1,48 @@
+# 🎓 Student Data Management on Sui
+
+A simple yet powerful student management system built on the **Sui blockchain** using **Sui Move**. This module allows creating, updating, and querying student records with full ownership and security guarantees provided by Sui's object model.
+
+---
+
+## 🧩 Features
+
+- ✅ Create a new student with name, NIM, major, and age
+- ✅ Track total SKS (credit hours)
+- ✅ Enroll in courses to increase SKS
+- ✅ Mark graduation status based on SKS requirement (≥144)
+- ✅ Query student information securely
+- 🔐 All data is stored as Sui objects with unique IDs
+
+---
+
+## 🛠️ Tech Stack
+
+- **Language**: [Sui Move](https://docs.sui.io/build/move)
+- **Blockchain**: [Sui Network](https://sui.io)
+- **Framework**: Sui SDK & CLI
+- **Storage**: On-chain Sui objects
+
+---
+
+## 📂 Module Overview
+
+### `Mahasiswa` Struct
+| Field        | Type     | Description                     |
+|-------------|----------|---------------------------------|
+| `id`        | `UID`    | Unique object ID (from Sui)     |
+| `nama`      | `String` | Student name                    |
+| `nim`       | `u32`    | Student ID number               |
+| `jurusan`   | `String` | Major/department                |
+| `umur`      | `u8`     | Age                             |
+| `total_sks` | `u64`    | Total credits completed         |
+| `aktif`     | `bool`   | Active status                   |
+| `lulus`     | `bool`   | Graduation status               |
+
+---
+
+## 🚀 Quick Start
+
+### 1. Install Sui CLI
+Make sure you have the Sui CLI installed:
+```bash
+curl --fail -sSfL https://install.sui.io | sh
